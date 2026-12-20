@@ -1,4 +1,4 @@
-# TLED — Matter-over-Thread LED Controller
+# MLED — Matter-over-Thread LED Controller
 
 ## Like WLED, but for Thread.
 
@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-TLED is a custom Matter-over-Thread firmware for the **DFRobot Beetle ESP32-C6** that turns it into a configurable addressable LED strip controller. The device appears as a standard Matter light in Home Assistant (or any Matter controller), supporting full RGB, brightness, and eventually configurable strip parameters — all over Thread, no WiFi needed.
+MLED is a custom Matter-over-Thread firmware for the **DFRobot Beetle ESP32-C6** that turns it into a configurable addressable LED strip controller. The device appears as a standard Matter light in Home Assistant (or any Matter controller), supporting full RGB, brightness, and eventually configurable strip parameters — all over Thread, no WiFi needed.
 
 **Target Hardware:**
 - DFRobot Beetle ESP32-C6 (v1.1)
@@ -30,11 +30,11 @@ Beetle GPIO4 ──────────► LED Strip DATA
 
 | Location | Purpose |
 |----------|---------|
-| `~/dev/TLED/` | **TLED firmware project root** (all source code, config, build output) |
+| `~/dev/MLED/` | **MLED firmware project root** (all source code, config, build output) |
 | `~/esp/esp-idf/` | ESP-IDF v5.4.1 toolchain (shared, do not modify) |
 | `~/esp/esp-matter/` | ESP-Matter SDK (shared, do not modify) |
 
-> **Important:** The TLED firmware lives in `~/dev/TLED/`, separate from the ESP toolchains in `~/esp/`. This keeps the project cleanly isolated and easy to manage with Git/Claude Code.
+> **Important:** The MLED firmware lives in `~/dev/MLED/`, separate from the ESP toolchains in `~/esp/`. This keeps the project cleanly isolated and easy to manage with Git/Claude Code.
 
 ---
 
@@ -59,7 +59,7 @@ Beetle GPIO4 ──────────► LED Strip DATA
 ## Repository Structure
 
 ```
-~/dev/TLED/
+~/dev/MLED/
 ├── main/
 │   ├── CMakeLists.txt
 │   ├── app_main.cpp          # Entry point, Matter + Thread init
@@ -171,7 +171,7 @@ If this example builds, flashes, and shows a Matter commissioning QR code in the
 ### Tasks
 
 1. **Create project scaffolding**
-   - Set up the `~/dev/TLED/` repo structure shown above
+   - Set up the `~/dev/MLED/` repo structure shown above
    - Configure `CMakeLists.txt` for ESP-Matter
    - Create `partitions.csv` with enough space for Matter + Thread (needs OTA partition, NVS, factory data, etc.)
    - Set up `sdkconfig.defaults`:
@@ -195,7 +195,7 @@ If this example builds, flashes, and shows a Matter commissioning QR code in the
    - Add required clusters for On/Off Light:
      - On/Off cluster (0x0006)
      - Descriptor cluster
-     - Basic Information cluster (device name: "TLED", vendor info, etc.)
+     - Basic Information cluster (device name: "MLED", vendor info, etc.)
    - Register attribute change callback for on/off
    - When on/off changes → call driver to toggle LED
 
@@ -212,7 +212,7 @@ If this example builds, flashes, and shows a Matter commissioning QR code in the
    - Flash the firmware via USB
    - Read QR code from serial log
    - In Home Assistant: **Settings → Devices → Add Device → Matter** → scan QR code
-   - Verify the device shows up as a light named "TLED"
+   - Verify the device shows up as a light named "MLED"
    - Toggle on/off from HA dashboard
    - Verify onboard LED responds
 
@@ -314,7 +314,7 @@ If this example builds, flashes, and shows a Matter commissioning QR code in the
 
 ## Phase 4: Easy Configuration & Web Installer
 
-**Goal:** Make TLED dead simple to set up — no command line, no ESP-IDF installation needed.
+**Goal:** Make MLED dead simple to set up — no command line, no ESP-IDF installation needed.
 
 ### Two-Tier Configuration Approach
 
@@ -326,7 +326,7 @@ If this example builds, flashes, and shows a Matter commissioning QR code in the
 
 **Tier 2: Kconfig/menuconfig (for developers)**
 - Run `idf.py menuconfig`
-- Navigate to "TLED Configuration"
+- Navigate to "MLED Configuration"
 - Set LED count, GPIO, brightness, etc.
 - Build and flash
 
@@ -349,7 +349,7 @@ Uses **ESP Web Tools** (https://esphome.github.io/esp-web-tools/) — same tech 
 1. User visits webpage hosted on GitHub Pages
 2. Webpage shows configuration form
 3. User selects: LED count, GPIO, brightness, LED type
-4. Clicks "Install TLED"
+4. Clicks "Install MLED"
 5. Browser prompts for USB device selection
 6. Firmware flashes directly — no drivers, no software install
 7. Device reboots, ready to commission in Home Assistant
@@ -365,7 +365,7 @@ tled.github.io/
 ├── index.html          # Main installer page
 ├── manifest.json       # ESP Web Tools manifest
 ├── firmware/
-│   └── tled.bin        # Latest firmware binary
+│   └── mled.bin        # Latest firmware binary
 └── static/
     ├── style.css
     └── logo.png
@@ -374,7 +374,7 @@ tled.github.io/
 **Sample HTML:**
 ```html
 <esp-web-install-button manifest="manifest.json">
-  <button slot="activate">Install TLED</button>
+  <button slot="activate">Install MLED</button>
 </esp-web-install-button>
 
 <script type="module" src="https://unpkg.com/esp-web-tools/dist/web/install-button.js"></script>
@@ -385,7 +385,7 @@ tled.github.io/
 Located in `main/Kconfig.projbuild`:
 
 ```
-TLED Configuration
+MLED Configuration
 ├── Number of LEDs in strip (1-1000)
 ├── LED data GPIO pin (0-21)
 ├── Maximum brightness (0-255)
@@ -464,7 +464,7 @@ Developers run `idf.py menuconfig` → set values → build → flash.
    - Compliance testing against Matter spec
    - Note: Full certification costs money — not needed for personal/hobby use
 
-6. **TLED Enclosure**
+6. **MLED Enclosure**
    - Design parametric enclosure (OpenSCAD or FreeCAD)
    - Ventilation holes for heat dissipation
    - USB-C access hole for emergency reflashing
@@ -483,12 +483,12 @@ Developers run `idf.py menuconfig` → set values → build → flash.
 ## Implementation Notes
 
 ### Matter Commissioning Flow
-1. TLED boots, starts IEEE 802.15.4 radio and Thread interface
-2. TLED enters commissioning mode (indicated by onboard LED pattern)
+1. MLED boots, starts IEEE 802.15.4 radio and Thread interface
+2. MLED enters commissioning mode (indicated by onboard LED pattern)
 3. User scans QR code with Home Assistant companion app or other Matter controller
-4. Controller provisions Thread credentials and Matter fabric to TLED
-5. TLED joins Thread network and becomes controllable
-6. On subsequent boots, TLED auto-joins Thread network — no re-commissioning needed
+4. Controller provisions Thread credentials and Matter fabric to MLED
+5. MLED joins Thread network and becomes controllable
+6. On subsequent boots, MLED auto-joins Thread network — no re-commissioning needed
 
 ### Memory Budget (ESP32-C6: 512KB SRAM, 4MB Flash)
 
@@ -518,7 +518,7 @@ Flash partition layout needs to accommodate: app, OTA, NVS, factory data (Matter
 ### Thread vs WiFi — Why Thread?
 - Thread is IPv6 only — Matter works natively over IPv6
 - No SSID/password needed — Thread credentials provisioned via Matter commissioning
-- Mesh networking — TLED devices can relay for each other
+- Mesh networking — MLED devices can relay for each other
 - Very low power — relevant for battery-powered future projects
 - Requires a Thread Border Router (HA Yellow, SkyConnect, Apple TV, Google Nest Hub, etc.)
 - Already proven working with ESPHome on this exact hardware
@@ -529,8 +529,8 @@ Flash partition layout needs to accommodate: app, OTA, NVS, factory data (Matter
 
 | Item | Value |
 |------|-------|
-| **Project Name** | TLED |
-| **Project Path** | `~/dev/TLED/` |
+| **Project Name** | MLED |
+| **Project Path** | `~/dev/MLED/` |
 | **Board** | DFRobot Beetle ESP32-C6 v1.1 |
 | **Chip** | ESP32-C6FH4 (RISC-V, 160MHz) |
 | **Flash** | 4MB |
@@ -560,8 +560,8 @@ get_matter
 set_cache
 
 # 2. Create project directory
-mkdir -p ~/dev/TLED
-cd ~/dev/TLED
+mkdir -p ~/dev/MLED
+cd ~/dev/MLED
 
 # 3. Initialize as ESP-IDF project
 idf.py create-project tled
@@ -570,4 +570,4 @@ idf.py set-target esp32c6
 
 Then scaffold the project structure from this plan and implement `app_main.cpp` with a basic Matter On/Off Light device type. Test with the **onboard LED (GPIO15)** before touching the LED strip.
 
-The ESP-Matter light example at `~/esp/esp-matter/examples/light/` is your best reference — study its structure, then adapt for TLED.
+The ESP-Matter light example at `~/esp/esp-matter/examples/light/` is your best reference — study its structure, then adapt for MLED.

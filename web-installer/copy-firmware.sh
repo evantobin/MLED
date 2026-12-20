@@ -31,11 +31,11 @@ else
     echo "  ! ota_data_initial.bin not found"
 fi
 
-if [ -f "$BUILD_DIR/tled.bin" ]; then
-    cp "$BUILD_DIR/tled.bin" "$SCRIPT_DIR/firmware/"
-    echo "  - tled.bin"
+if [ -f "$BUILD_DIR/mled.bin" ]; then
+    cp "$BUILD_DIR/mled.bin" "$SCRIPT_DIR/firmware/"
+    echo "  - mled.bin"
 else
-    echo "  ! tled.bin not found"
+    echo "  ! mled.bin not found"
 fi
 
 echo ""

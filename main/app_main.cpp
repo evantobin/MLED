@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * Main Application Entry Point
  */
 
@@ -23,6 +23,7 @@
 #include "app_serial_config.h"
 #include "app_device_info.h"
 #include "app_monitoring.h"
+#include "app_rest_api.h"
 #include <app_reset.h>
 
 #if CHIP_DEVICE_CONFIG_ENABLE_THREAD
@@ -39,7 +40,7 @@
 #define PROJECT_VER "unknown"
 #endif
 
-static const char *TAG = "tled_main";
+static const char *TAG = "mled_main";
 
 // Global endpoint IDs
 uint16_t light_endpoint_id = 0;
@@ -89,6 +90,10 @@ static void temp_update_task(void *pvParameters)
 // Check if boot button is held
 static bool is_button_held(uint32_t hold_time_ms)
 {
+#if TLED_BOOT_BUTTON_GPIO < 0
+    (void)hold_time_ms;
+    return false;
+#else
     gpio_num_t btn_gpio = (gpio_num_t)TLED_BOOT_BUTTON_GPIO;
 
     // Configure GPIO as input with pullup
@@ -123,6 +128,7 @@ static bool is_button_held(uint32_t hold_time_ms)
 
     ESP_LOGI(TAG, "Button held for %lu ms - entering config mode", (unsigned long)hold_time_ms);
     return true;
+#endif
 }
 
 static void app_event_cb(const ChipDeviceEvent *event, intptr_t arg)
@@ -275,7 +281,7 @@ extern "C" void app_main()
     esp_err_t err = ESP_OK;
 
     ESP_LOGI(TAG, "==================================");
-    ESP_LOGI(TAG, "TLED - Matter-over-Thread LED Controller");
+    ESP_LOGI(TAG, "MLED - Matter LED Controller");
     ESP_LOGI(TAG, "Version: %s", PROJECT_VER);
     ESP_LOGI(TAG, "==================================");
 
@@ -317,8 +323,11 @@ extern "C" void app_main()
     ABORT_APP_ON_FAILURE(light_handle != NULL, ESP_LOGE(TAG, "Failed to initialize light driver"));
 
     app_driver_handle_t button_handle = app_driver_button_init();
-    ABORT_APP_ON_FAILURE(button_handle != NULL, ESP_LOGE(TAG, "Failed to initialize button driver"));
-    app_reset_button_register(button_handle);
+    if (button_handle != NULL) {
+        app_reset_button_register(button_handle);
+    } else {
+        ESP_LOGI(TAG, "No reset button configured");
+    }
 
     /* Set custom device info provider BEFORE creating Matter node */
     /* This must be done before node::create() so BasicInformation cluster gets our values */
@@ -409,6 +418,13 @@ extern "C" void app_main()
     err = esp_matter::start(app_event_cb);
     ABORT_APP_ON_FAILURE(err == ESP_OK, ESP_LOGE(TAG, "Failed to start Matter, err:%d", err));
 
+#if CONFIG_TLED_REST_API
+    /* HTTPD binds to all interfaces and becomes reachable once Matter's Wi-Fi
+     * station obtains an address. Both APIs drive light_handle's shared state. */
+    err = tled_rest_api_start(light_handle);
+    ESP_ERROR_CHECK_WITHOUT_ABORT(err);
+#endif
+
     ESP_LOGI(TAG, "Matter started successfully");
 
     /* Print commissioning QR code */
@@ -437,7 +453,7 @@ extern "C" void app_main()
         ESP_LOGI(TAG, "Temperature update task started (interval: %dms)", TEMP_UPDATE_INTERVAL_MS);
     }
 
-    ESP_LOGI(TAG, "TLED initialization complete. Waiting for commissioning...");
+    ESP_LOGI(TAG, "MLED initialization complete. Waiting for commissioning...");
     ESP_LOGI(TAG, "Serial config available - connect via USB and type 'help'");
 
     /* Main loop - just idle, all work done in callbacks */

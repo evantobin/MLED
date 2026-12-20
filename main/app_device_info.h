@@ -1,5 +1,5 @@
 /*
- * TLED - Custom Device Instance Info Provider
+ * MLED - Custom Device Instance Info Provider
  * Sets proper device identification for Matter
  */
 

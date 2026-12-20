@@ -1,4 +1,4 @@
-# TLED - Matter-over-Thread LED Controller
+# MLED - Matter-over-Thread LED Controller
 
 ## Project Overview
 ESP32-C6 based LED controller using Matter protocol over Thread network. Like WLED, but for Thread.
@@ -79,11 +79,11 @@ The script will:
 2. Update version in `CMakeLists.txt`, `manifest.json`, and `index.html`
 3. Build firmware and copy to `web-installer/firmware/`
 4. Commit, tag, and push
-5. Create GitHub release with `tled.bin` attached
+5. Create GitHub release with `mled.bin` attached
 
 ## Project Structure
 ```
-~/dev/TLED/
+~/dev/MLED/
 ├── main/
 │   ├── app_main.cpp        # Matter setup, endpoint creation
 │   ├── app_driver.cpp      # LED strip driver, NVS persistence
@@ -173,7 +173,7 @@ app_driver_light_set_effect(handle, effect_id);
 - OTA infrastructure ready (JSON metadata, OTA image creation)
 
 ### v0.5.0 Features
-- Custom device branding: Shows "TLED" / "Matter LED Controller" in Home Assistant
+- Custom device branding: Shows "MLED" / "Matter LED Controller" in Home Assistant
 - Unique BLE UUIDs (not hardcoded test values)
 - Web installer with QR code display, serial console, help documentation
 - Serial `factory` command clears Matter fabric data
@@ -201,7 +201,7 @@ app_driver_light_set_effect(handle, TLED_EFFECT_NONE);      // 0 - stop effect
 ### For Developers: menuconfig
 ```bash
 idf.py menuconfig
-# Navigate to "TLED Configuration" menu
+# Navigate to "MLED Configuration" menu
 # Set: LED count, GPIO pin, max brightness, LED type, RGB order, transition time
 ```
 

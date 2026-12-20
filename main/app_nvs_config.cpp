@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * NVS Configuration Management Implementation
  */
 
@@ -8,21 +8,17 @@
 #include <nvs_flash.h>
 #include <nvs.h>
 #include <esp_log.h>
+#include <driver/gpio.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/semphr.h>
 
-static const char *TAG = "tled_config";
+static const char *TAG = "mled_config";
 
 #define NVS_NAMESPACE "tled_cfg"
 #define NVS_KEY_CONFIG "config"
 #define TLED_CONFIG_VERSION_POWER_ON 2
 #define TLED_CONFIG_VERSION_RGBW 3
 #define TLED_CONFIG_VERSION_WS2805 4
-
-// Valid GPIO pins for ESP32-C6 LED data output
-// Avoiding: 9 (boot button), 12-13 (USB), 15 (onboard LED)
-static const uint8_t valid_gpio_pins[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 14, 18, 19, 20, 21, 22, 23};
-#define NUM_VALID_GPIOS (sizeof(valid_gpio_pins) / sizeof(valid_gpio_pins[0]))
 
 // Current configuration (in RAM)
 static tled_config_t s_config;
@@ -472,10 +468,5 @@ void tled_config_reset_to_defaults(void)
 
 bool tled_config_validate_gpio(uint8_t gpio_pin)
 {
-    for (size_t i = 0; i < NUM_VALID_GPIOS; i++) {
-        if (valid_gpio_pins[i] == gpio_pin) {
-            return true;
-        }
-    }
-    return false;
+    return GPIO_IS_VALID_OUTPUT_GPIO((gpio_num_t)gpio_pin);
 }

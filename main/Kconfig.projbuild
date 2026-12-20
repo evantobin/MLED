@@ -1,4 +1,46 @@
-menu "TLED Configuration"
+menu "MLED Configuration"
+
+    choice MLED_TRANSPORT
+        prompt "Matter network transport"
+        default MLED_TRANSPORT_THREAD
+        help
+            Select the network used by the Matter stack. Commission Wi-Fi
+            credentials to the device from your Matter commissioner.
+
+        config MLED_TRANSPORT_THREAD
+            bool "Thread"
+            select OPENTHREAD_ENABLED
+
+        config MLED_TRANSPORT_WIFI
+            bool "Wi-Fi"
+            select ENABLE_WIFI_STATION
+    endchoice
+
+    # These upstream symbols are also constrained by the project choice so
+    # switching modes in menuconfig cannot leave both IP transports enabled.
+    config OPENTHREAD_ENABLED
+        bool
+        depends on MLED_TRANSPORT_THREAD
+
+    config ENABLE_WIFI_STATION
+        bool
+        depends on MLED_TRANSPORT_WIFI
+
+    config TLED_REST_API
+        bool "Enable REST API on the Matter Wi-Fi interface"
+        default y
+        help
+            Starts an HTTP API and control page on port 80 after Matter is ready.
+            Requests use an API key generated at first boot and saved in NVS.
+
+    config MLED_BOOT_BUTTON_GPIO
+        int "Optional active-low button GPIO (-1 disables button)"
+        default 9 if IDF_TARGET_ESP32C6
+        default -1
+        range -1 48
+        help
+            Set this to the active-low button GPIO on your board. The default
+            is the Beetle ESP32-C6 BOOT button; other boards default to disabled.
 
     config TLED_NUM_LEDS
         int "Number of LEDs in strip"
@@ -13,7 +55,7 @@ menu "TLED Configuration"
     config TLED_GPIO_PIN
         int "LED data GPIO pin"
         default 5
-        range 0 21
+        range 0 48
         help
             GPIO pin connected to the LED strip data line.
             Default is GPIO5 for DFRobot Beetle ESP32-C6.
@@ -48,7 +90,7 @@ menu "TLED Configuration"
         int "WS2805 BIN (backup data) GPIO pin (-1 = disabled)"
         depends on TLED_LED_WS2805
         default -1
-        range -1 23
+        range -1 48
         help
             Optional GPIO for the WS2805 BIN (DIN2) backup data line.
             The same waveform as DIN is mirrored to this pin, so the strip

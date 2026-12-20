@@ -1,4 +1,4 @@
-# TLED - Matter-over-Thread LED Controller
+# MLED - Matter-over-Thread LED Controller
 # Top-level CMakeLists.txt
 
 cmake_minimum_required(VERSION 3.5)
@@ -9,7 +9,7 @@ endif(NOT DEFINED ENV{ESP_MATTER_PATH})
 
 if(NOT DEFINED ENV{ESP_MATTER_DEVICE_PATH})
     # Use our custom device cmake that excludes esp-matter's led_driver
-    # (TLED has its own LED driver with SK6812 RGBW support)
+    # (MLED has its own LED driver with SK6812 RGBW support)
     set(ENV{ESP_MATTER_DEVICE_PATH} ${CMAKE_SOURCE_DIR}/device)
 endif(NOT DEFINED ENV{ESP_MATTER_DEVICE_PATH})
 
@@ -30,7 +30,7 @@ set(EXTRA_COMPONENT_DIRS
     "${ESP_MATTER_PATH}/components"
     ${extra_components_dirs_append})
 
-project(tled)
+project(mled)
 
 idf_build_set_property(CXX_COMPILE_OPTIONS "-std=gnu++17;-Os;-DCHIP_HAVE_CONFIG_H;-Wno-overloaded-virtual" APPEND)
 idf_build_set_property(C_COMPILE_OPTIONS "-Os" APPEND)

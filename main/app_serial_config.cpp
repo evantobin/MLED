@@ -1,5 +1,5 @@
 /*
- * TLED Serial Configuration
+ * MLED Serial Configuration
  * Handles serial commands for runtime configuration
  */
 
@@ -53,7 +53,7 @@ static void serial_config_task(void *arg) {
     vTaskDelay(pdMS_TO_TICKS(1000)); // Wait for USB to stabilize
     serial_write("\r\n");
     serial_write("========================================\r\n");
-    serial_write("  TLED Serial Configuration\r\n");
+    serial_write("  MLED Serial Configuration\r\n");
     serial_write("  Type 'help' for available commands\r\n");
     serial_write("========================================\r\n");
     print_config();

@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * BLE Configuration Service Implementation
  */
 
@@ -23,7 +23,7 @@
 
 static const char *TAG = "tled_ble_cfg";
 
-// BLE UUIDs - Unique to TLED project
+// BLE UUIDs - Unique to MLED project
 // Service UUID: a1e8d550-a72f-4c89-b5fc-4e3f6d2c1b00
 static const ble_uuid128_t tled_svc_uuid =
     BLE_UUID128_INIT(0x00, 0x1b, 0x2c, 0x6d, 0x3f, 0x4e, 0xfc, 0xb5,
@@ -303,7 +303,7 @@ static void ble_advertise(void)
     fields.flags = BLE_HS_ADV_F_DISC_GEN | BLE_HS_ADV_F_BREDR_UNSUP;
 
     // Set device name
-    const char *name = "TLED-Config";
+    const char *name = "MLED-Config";
     fields.name = (uint8_t *)name;
     fields.name_len = strlen(name);
     fields.name_is_complete = 1;
@@ -325,7 +325,7 @@ static void ble_advertise(void)
     if (rc != 0) {
         ESP_LOGE(TAG, "Failed to start advertising: %d", rc);
     } else {
-        ESP_LOGI(TAG, "Advertising as 'TLED-Config'");
+        ESP_LOGI(TAG, "Advertising as 'MLED-Config'");
     }
 }
 

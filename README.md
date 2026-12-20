@@ -1,6 +1,6 @@
-# TLED - Matter-over-Thread LED Controller
+# MLED - Matter-over-Thread LED Controller
 
-A Matter-compatible LED strip controller for ESP32-C6 that works over Thread networking. Control addressable LED strips (WS2812B, SK6812, WS2805, etc.) from Home Assistant, Apple Home, Google Home, or any Matter-compatible smart home platform.
+A Matter-compatible LED strip controller for ESP32-family boards. Select Matter over Thread or Wi-Fi in configuration, then control addressable LED strips (WS2812B, SK6812, WS2805, etc.) from Home Assistant, Apple Home, Google Home, or another Matter controller.
 
 ## Features
 
@@ -20,11 +20,11 @@ A Matter-compatible LED strip controller for ESP32-C6 that works over Thread net
 
 ## Hardware
 
-This project was developed for the **[DFRobot Beetle ESP32-C6](https://wiki.dfrobot.com/SKU_DFR1117_Beetle_ESP32_C6)** - a tiny 25mm × 20.5mm board that's perfect for embedding in LED strip projects. Any ESP32-C6 board should work, but the Beetle's small size makes it ideal.
+MLED was first developed for the **[DFRobot Beetle ESP32-C6](https://wiki.dfrobot.com/SKU_DFR1117_Beetle_ESP32_C6)**. The current firmware supports ESP32, ESP32-C3, ESP32-C6, and ESP32-S3. Thread requires an 802.15.4-capable target such as ESP32-C6; the other supported targets use Matter over Wi-Fi. Configure `idf.py set-target <chip>` and select the Matter network transport under **MLED Configuration** in `idf.py menuconfig`.
 
 ### Requirements
 
-- **ESP32-C6 board** - DFRobot Beetle ESP32-C6 recommended (or any ESP32-C6)
+- **Supported board** - ESP32, ESP32-C3, ESP32-C6, or ESP32-S3 with a board-appropriate LED GPIO
 - **Addressable LED strip** - WS2812B, WS2811, SK6812 (RGBW), or WS2805 (RGBCCT)
 - **Power supply** - 5V for WS2812B/SK6812, 12V or 24V for WS2805; size for your LED count (~60mA per LED at full white on 5V strips)
 - **Thread border router** - HomePod Mini, Apple TV 4K, Google Nest Hub, or dedicated like SLZB-06/SMLight
@@ -56,7 +56,7 @@ Ready-to-print STL files (`tled_base.stl`, `tled_lid.stl`) are included in the `
 
 ### 1. Flash the Firmware
 
-Visit the **[Web Installer](https://maui1911.github.io/TLED)** and click "Install TLED Firmware".
+Visit the **[Web Installer](https://evantobin.github.io/MLED)** and click "Install MLED Firmware".
 
 > **Note:** Requires Chrome or Edge browser. If prompted, hold the BOOT button on your ESP32-C6 while clicking Install.
 
@@ -89,7 +89,7 @@ After reboot, a QR code will appear in the web installer. Scan it with:
 | BIN GPIO | off | WS2805 only: optional GPIO for the BIN backup data line |
 | White Order | ww_cw | WS2805 only: which wire channel is warm vs cool white |
 | White Temp | 4000K | SK6812 only: color temperature of the strip's W LED, used for white mixing |
-| Device Name | TLED | Name shown in your smart home app |
+| Device Name | MLED | Name shown in your smart home app |
 | Power-on | restore | Behavior on power up: restore last state, on, or off |
 
 ## Wiring
@@ -151,25 +151,25 @@ factory                 Factory reset (erases settings & commissioning)
 
 ### Matching WLED
 
-For SK6812 RGBW strips, TLED defaults to `white_mode accurate`, matching WLED's accurate auto-calculated white behavior by extracting the common RGB component into the white channel. Use `set white_mode brighter` if WLED is set to the brighter auto-calculate mode, `set white_mode none` for RGB plus a fixed manual white level, `set white_mode dual` to use manual white when nonzero and otherwise fall back to brighter mode, or `set white_mode max` to drive white from the strongest RGB channel.
+For SK6812 RGBW strips, MLED defaults to `white_mode accurate`, matching WLED's accurate auto-calculated white behavior by extracting the common RGB component into the white channel. Use `set white_mode brighter` if WLED is set to the brighter auto-calculate mode, `set white_mode none` for RGB plus a fixed manual white level, `set white_mode dual` to use manual white when nonzero and otherwise fall back to brighter mode, or `set white_mode max` to drive white from the strongest RGB channel.
 
 To match an existing WLED installation, compare these settings first:
 
 - **Auto-calculate white channel from RGB:** start with `accurate`, then try `brighter` if the strip is dimmer than WLED.
 - **RGB order:** use `set order grb|rgb|brg|rbg|bgr|gbr` until red, green, and blue match.
 - **Brightness limiter:** match WLED's current limit with `set brightness <1-255>`, or leave both unlimited for calibration.
-- **White, gamma, and correction:** TLED applies only manual white and linear per-channel gains; disable WLED color correction/gamma while matching, or compensate with `gain_r`, `gain_g`, `gain_b`, and `gain_w`.
+- **White, gamma, and correction:** MLED applies only manual white and linear per-channel gains; disable WLED color correction/gamma while matching, or compensate with `gain_r`, `gain_g`, `gain_b`, and `gain_w`.
 - **Matter capability changes:** if a firmware update changes exposed Matter capabilities, Home Assistant keeps the old ones until you run **Re-interview device** and then reload the Matter integration. Other controllers may need the device removed and re-paired.
 
 ### SK6812 color temperature
 
-Matter has no RGBW channel, so TLED exposes the W LED through a native Matter **Color Temperature** control (153-500 mireds ≈ 6500K-2000K) alongside the color picker. The W LED is the main white source and RGB only fills in what it cannot reach, so output is pure W at the strip's native temperature. Tell TLED what that is with `set white_temp <kelvin>`; warm white strips are typically around 3000K, cool white around 6000K.
+Matter has no RGBW channel, so MLED exposes the W LED through a native Matter **Color Temperature** control (153-500 mireds ≈ 6500K-2000K) alongside the color picker. The W LED is the main white source and RGB only fills in what it cannot reach, so output is pure W at the strip's native temperature. Tell MLED what that is with `set white_temp <kelvin>`; warm white strips are typically around 3000K, cool white around 6000K.
 
 The `white_mode`, `white` and gain settings apply to color mode; the channel gains and brightness limit apply in color temperature mode too.
 
 ### WS2805 color temperature
 
-WS2805 strips have dedicated warm (3000K) and cool (6500K) white channels, so TLED exposes a native Matter **Color Temperature** control (153-333 mireds ≈ 6500K-3000K) alongside the color picker:
+WS2805 strips have dedicated warm (3000K) and cool (6500K) white channels, so MLED exposes a native Matter **Color Temperature** control (153-333 mireds ≈ 6500K-3000K) alongside the color picker:
 
 - **White/CT mode:** the warm and cool channels are mixed to hit the requested temperature; RGB stays off.
 - **Color mode:** RGB renders the chosen color; the white channels stay off.
@@ -207,7 +207,7 @@ idf.py -p /dev/ttyACM0 monitor
 
 ```bash
 idf.py menuconfig
-# Navigate to "TLED Configuration" for build-time defaults
+# Navigate to "MLED Configuration" for build-time defaults
 ```
 
 ## Troubleshooting
@@ -236,7 +236,7 @@ idf.py menuconfig
 ## Project Structure
 
 ```
-TLED/
+MLED/
 ├── main/
 │   ├── app_main.cpp            # Matter setup, endpoint creation
 │   ├── app_driver.cpp          # LED strip driver, transitions, effects
@@ -267,3 +267,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 - [ESP-Matter](https://github.com/espressif/esp-matter) - Espressif's Matter SDK
 - [ESP Web Tools](https://esphome.github.io/esp-web-tools/) - Browser-based flashing
 - [ConnectedHomeIP](https://github.com/project-chip/connectedhomeip) - Matter protocol implementation
+
+## Matter transport and REST API
+
+See [docs/network-transports-and-rest-api.md](docs/network-transports-and-rest-api.md) for selecting Matter-over-Thread or Matter-over-Wi-Fi, commissioner-based Wi-Fi provisioning, REST endpoints, and API key management.

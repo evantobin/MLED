@@ -1,5 +1,5 @@
 /*
- * TLED Serial Configuration
+ * MLED Serial Configuration
  * Allows runtime configuration via USB serial commands
  */
 

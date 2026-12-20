@@ -1,4 +1,4 @@
-# TLED Partition Table
+# MLED Partition Table
 # Name,   Type, SubType, Offset,  Size, Flags
 # Note: Firmware partition offset needs to be 64K aligned, initial 36K (9 sectors) are reserved for bootloader and partition table
 esp_secure_cert,  0x3F, ,0xd000,    0x2000, encrypted

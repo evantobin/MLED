@@ -1,5 +1,5 @@
 /*
- * TLED - Unit Tests for LED Driver
+ * MLED - Unit Tests for LED Driver
  *
  * TDD approach: These tests define the expected behavior of the driver.
  * Run tests with: idf.py -T test build flash monitor
@@ -9,53 +9,25 @@
 #include <esp_err.h>
 #include "app_driver.h"
 
-// Note: Full driver tests require hardware. These are placeholder tests
-// that define the expected interface and behavior.
-
-// Test: Driver initialization should return a valid handle
-TEST_CASE("app_driver_light_init returns valid handle", "[driver]")
+// Invalid handles can be tested without LED hardware.
+TEST_CASE("app_driver_light_set_power rejects NULL handle", "[driver]")
 {
-    // This test requires the actual hardware/driver to be available
-    // For now, this documents the expected behavior
-    // app_driver_handle_t handle = app_driver_light_init();
-    // TEST_ASSERT_NOT_NULL(handle);
-    TEST_PASS();
+    TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, app_driver_light_set_power(NULL, true));
 }
 
-// Test: Setting power to ON should turn LED on
-TEST_CASE("app_driver_light_set_power ON", "[driver]")
+TEST_CASE("app_driver_light_set_brightness rejects NULL handle", "[driver]")
 {
-    // app_driver_handle_t handle = app_driver_light_init();
-    // esp_err_t err = app_driver_light_set_power(handle, true);
-    // TEST_ASSERT_EQUAL(ESP_OK, err);
-    // TEST_ASSERT_TRUE(app_driver_light_get_power(handle));
-    TEST_PASS();
+    TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, app_driver_light_set_brightness(NULL, 80));
 }
 
-// Test: Setting power to OFF should turn LED off
-TEST_CASE("app_driver_light_set_power OFF", "[driver]")
+TEST_CASE("app_driver_light_set_hsv rejects NULL handle", "[driver]")
 {
-    // app_driver_handle_t handle = app_driver_light_init();
-    // esp_err_t err = app_driver_light_set_power(handle, false);
-    // TEST_ASSERT_EQUAL(ESP_OK, err);
-    // TEST_ASSERT_FALSE(app_driver_light_get_power(handle));
-    TEST_PASS();
+    TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, app_driver_light_set_hsv(NULL, 20, 100));
 }
 
-// Test: NULL handle should return error
-TEST_CASE("app_driver_light_set_power with NULL handle returns error", "[driver]")
+TEST_CASE("app_driver_light_get_power returns false for NULL handle", "[driver]")
 {
-    // esp_err_t err = app_driver_light_set_power(NULL, true);
-    // TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, err);
-    TEST_PASS();
-}
-
-// Test: Button initialization should return valid handle
-TEST_CASE("app_driver_button_init returns valid handle", "[driver]")
-{
-    // app_driver_handle_t handle = app_driver_button_init();
-    // TEST_ASSERT_NOT_NULL(handle);
-    TEST_PASS();
+    TEST_ASSERT_FALSE(app_driver_light_get_power(NULL));
 }
 
 TEST_CASE("RGBW accurate mode extracts common white", "[driver][rgbw]")

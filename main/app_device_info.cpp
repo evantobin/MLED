@@ -1,5 +1,5 @@
 /*
- * TLED - Custom Device Instance Info Provider
+ * MLED - Custom Device Instance Info Provider
  * Sets proper device identification for Matter
  */
 
@@ -16,11 +16,11 @@ static const char* TAG = "tled_devinfo";
 namespace tled {
 
 // Device identification constants
-static constexpr char kVendorName[] = "TLED";
+static constexpr char kVendorName[] = "MLED";
 static constexpr char kProductName[] = "Matter LED Controller";
 static constexpr char kHardwareVersionString[] = "ESP32-C6";
-static constexpr char kProductURL[] = "https://github.com/maui1911/TLED";
-static constexpr char kProductLabel[] = "TLED";
+static constexpr char kProductURL[] = "https://github.com/evantobin/MLED";
+static constexpr char kProductLabel[] = "MLED";
 static constexpr uint16_t kVendorId = 0xFFF1;  // Test vendor ID
 static constexpr uint16_t kProductId = 0x8000;
 static constexpr uint16_t kHardwareVersion = 1;
@@ -122,7 +122,7 @@ static TLEDDeviceInstanceInfoProvider sDeviceInfoProvider;
 
 void set_device_info_provider()
 {
-    ESP_LOGI(TAG, "Setting custom TLED device info provider");
+    ESP_LOGI(TAG, "Setting custom MLED device info provider");
     esp_matter::set_custom_device_instance_info_provider(&sDeviceInfoProvider);
 }
 

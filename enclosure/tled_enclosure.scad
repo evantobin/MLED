@@ -1,4 +1,4 @@
-// TLED Enclosure for DFRobot Beetle ESP32-C6 (DFR1117)
+// MLED Enclosure for DFRobot Beetle ESP32-C6 (DFR1117)
 // Super mini friction-fit design with wire slit
 //
 // Board: 25mm x 20.5mm
@@ -267,7 +267,7 @@ else if (RENDER_PART == "closed") closed();
 else assembly();
 
 // ============== INFO ==============
-echo("=== TLED Enclosure ===");
+echo("=== MLED Enclosure ===");
 echo(str("Base outer: ", total_w, " x ", total_d, " x ", inner_h, " mm"));
 echo(str("Lid outer: ", lid_outer_w, " x ", lid_outer_d, " x ", wall + lid_overlap, " mm"));
 echo(str("Inner pocket: ", inner_w, " x ", inner_d, " mm"));

@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * NVS Configuration Management
  */
 
@@ -120,7 +120,7 @@ typedef struct {
 #define TLED_DEFAULT_BIN_GPIO       TLED_BIN_GPIO_DISABLED
 #endif
 
-#define TLED_DEFAULT_DEVICE_NAME    "TLED"
+#define TLED_DEFAULT_DEVICE_NAME    "MLED"
 #define TLED_DEFAULT_POWER_ON       POWER_ON_RESTORE
 #define TLED_DEFAULT_WHITE_MODE     WHITE_MODE_ACCURATE
 #define TLED_DEFAULT_MANUAL_WHITE   0

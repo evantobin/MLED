@@ -1,6 +1,6 @@
-# TLED OTA Update Guide
+# MLED OTA Update Guide
 
-This guide explains how to create and deploy Matter OTA (Over-The-Air) updates for TLED devices via Home Assistant.
+This guide explains how to create and deploy Matter OTA (Over-The-Air) updates for MLED devices via Home Assistant.
 
 ## ⚠️ Known Issue: OTA Crashes on ESP32-C6
 
@@ -23,7 +23,7 @@ The device crashes with `abort() was called` in `GetMonotonicTimestamp()` after 
 
 ## Prerequisites
 
-- TLED device already commissioned to Home Assistant via Matter
+- MLED device already commissioned to Home Assistant via Matter
 - Home Assistant with Matter Server add-on
 - Access to the Home Assistant file system (e.g., via SSH, Samba, or File Editor add-on)
 
@@ -57,8 +57,8 @@ python $ESP_MATTER_PATH/connectedhomeip/connectedhomeip/src/app/ota_image_tool.p
     -vn 8 \              # Software version number (must match PROJECT_VER_NUMBER)
     -vs "0.6.2" \        # Version string (must match PROJECT_VER)
     -da sha256 \         # Digest algorithm
-    tled.bin \           # Input firmware binary
-    tled-0.6.2.ota       # Output OTA image
+    mled.bin \           # Input firmware binary
+    mled-0.6.2.ota       # Output OTA image
 ```
 
 ### 3. Calculate the Checksum
@@ -66,7 +66,7 @@ python $ESP_MATTER_PATH/connectedhomeip/connectedhomeip/src/app/ota_image_tool.p
 Home Assistant needs a base64-encoded SHA256 checksum of the OTA file:
 
 ```bash
-openssl dgst -sha256 -binary tled-0.6.2.ota | base64
+openssl dgst -sha256 -binary mled-0.6.2.ota | base64
 ```
 
 Example output: `fUFpssWxFQFntRYtCCcu7yPK4Tu5xiL9MRlj2QEgdaA=`
@@ -84,7 +84,7 @@ Create a file named `FFF1-8000.json` (format: `{VendorID}-{ProductID}.json` in h
     "softwareVersionString": "0.6.2",
     "cdVersionNumber": 1,
     "softwareVersionValid": true,
-    "otaUrl": "file:///tled-0.6.2.ota",
+    "otaUrl": "file:///mled-0.6.2.ota",
     "otaChecksum": "fUFpssWxFQFntRYtCCcu7yPK4Tu5xiL9MRlj2QEgdaA=",
     "otaChecksumType": 1,
     "minApplicableSoftwareVersion": 1,
@@ -110,7 +110,7 @@ Copy both files to the Matter Server's OTA directory:
 
 Using SSH:
 ```bash
-scp FFF1-8000.json tled-0.6.2.ota root@homeassistant:/addon_configs/core_matter_server/updates/
+scp FFF1-8000.json mled-0.6.2.ota root@homeassistant:/addon_configs/core_matter_server/updates/
 ```
 
 Or use the Samba share / File Editor add-on to copy files.
@@ -125,7 +125,7 @@ Matter devices check for updates periodically (default: 24 hours). To trigger im
 
 1. Go to Developer Tools → Services
 2. Select `update.install`
-3. Choose your TLED device's firmware entity
+3. Choose your MLED device's firmware entity
 4. Call the service
 
 Or use the UI: Go to the device, find the Firmware update entity, and click "Install".
@@ -152,14 +152,14 @@ CONFIG_CHIP_TASK_STACK_SIZE=12288
 Regenerate the checksum and ensure you're using the correct .ota file:
 
 ```bash
-openssl dgst -sha256 -binary tled-0.6.2.ota | base64
+openssl dgst -sha256 -binary mled-0.6.2.ota | base64
 ```
 
 ## Quick Reference
 
 ```bash
 # Full OTA creation workflow
-cd ~/dev/TLED
+cd ~/dev/MLED
 
 # 1. Update version in CMakeLists.txt, then:
 idf.py build
@@ -168,15 +168,15 @@ idf.py build
 cd build
 python $ESP_MATTER_PATH/connectedhomeip/connectedhomeip/src/app/ota_image_tool.py create \
     -v 65521 -p 32768 -vn VERSION_NUMBER -vs "VERSION_STRING" -da sha256 \
-    tled.bin tled-VERSION_STRING.ota
+    mled.bin mled-VERSION_STRING.ota
 
 # 3. Get checksum
-openssl dgst -sha256 -binary tled-VERSION_STRING.ota | base64
+openssl dgst -sha256 -binary mled-VERSION_STRING.ota | base64
 
 # 4. Update FFF1-8000.json with new version and checksum
 
 # 5. Copy to Home Assistant
-scp FFF1-8000.json tled-VERSION_STRING.ota root@homeassistant:/addon_configs/core_matter_server/updates/
+scp FFF1-8000.json mled-VERSION_STRING.ota root@homeassistant:/addon_configs/core_matter_server/updates/
 
 # 6. Restart Matter Server and trigger update
 ```

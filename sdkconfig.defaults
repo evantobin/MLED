@@ -1,7 +1,4 @@
-# TLED - Default SDK Configuration for ESP32-C6 Thread
-
-# Target
-CONFIG_IDF_TARGET="esp32c6"
+# MLED - Default SDK Configuration for ESP32-C6 Thread
 
 # Flash size
 CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
@@ -70,11 +67,11 @@ CONFIG_BUTTON_LONG_PRESS_TIME_MS=5000
 # Enable Matter shell for debugging
 CONFIG_ENABLE_CHIP_SHELL=y
 
-# Logging - INFO level to see TLED messages
+# Logging - INFO level to see MLED messages
 CONFIG_LOG_DEFAULT_LEVEL_INFO=y
 CONFIG_LOG_DEFAULT_LEVEL=3
 
-# Use custom device instance info provider (for TLED branding)
+# Use custom device instance info provider (for MLED branding)
 CONFIG_CUSTOM_DEVICE_INSTANCE_INFO_PROVIDER=y
 
 # Watchdog - longer timeout for OTA/Thread operations (120s)

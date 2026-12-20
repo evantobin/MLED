@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * LED Driver Implementation (Phase 3: Transitions & Effects)
  */
 
@@ -1548,6 +1548,9 @@ app_driver_handle_t app_driver_light_init(void)
 
 app_driver_handle_t app_driver_button_init(void)
 {
+#if TLED_BOOT_BUTTON_GPIO < 0
+    return NULL;
+#else
     ESP_LOGI(TAG, "Initializing button driver on GPIO%d", TLED_BOOT_BUTTON_GPIO);
 
     button_handle_t handle = NULL;
@@ -1568,4 +1571,5 @@ app_driver_handle_t app_driver_button_init(void)
     }
 
     return (app_driver_handle_t)handle;
+#endif
 }

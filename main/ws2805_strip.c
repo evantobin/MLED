@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * WS2805 5-channel (RGB + WW + CW) strip driver implementation
  *
  * Uses the standard ESP-IDF RMT "bytes encoder + copy encoder" pattern

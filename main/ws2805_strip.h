@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * WS2805 5-channel (RGB + WW + CW) strip driver interface
  *
  * The WS2805 uses the same single-wire NRZ protocol as the WS2812 family,

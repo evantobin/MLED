@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-# TLED Release Script
+# MLED Release Script
 # Usage: ./release.sh <version>  (e.g., ./release.sh 0.7.2)
 
 VERSION="$1"
@@ -15,7 +15,7 @@ fi
 # Strip leading 'v' if provided
 VERSION="${VERSION#v}"
 
-echo "=== Releasing TLED v${VERSION} ==="
+echo "=== Releasing MLED v${VERSION} ==="
 
 # Ensure we're on main and up to date
 BRANCH=$(git branch --show-current)
@@ -67,9 +67,9 @@ echo "  Pushed to origin"
 echo ""
 read -p "Release notes (one line, or press Enter to edit in \$EDITOR): " NOTES
 if [ -z "$NOTES" ]; then
-    gh release create "v${VERSION}" --title "v${VERSION}" --generate-notes build/tled.bin
+    gh release create "v${VERSION}" --title "v${VERSION}" --generate-notes build/mled.bin
 else
-    gh release create "v${VERSION}" --title "v${VERSION}" --notes "$NOTES" build/tled.bin
+    gh release create "v${VERSION}" --title "v${VERSION}" --notes "$NOTES" build/mled.bin
 fi
 
 echo ""

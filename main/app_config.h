@@ -1,5 +1,5 @@
 /*
- * TLED - Matter-over-Thread LED Controller
+ * MLED - Matter-over-Thread LED Controller
  * Configuration constants
  */
 
@@ -13,7 +13,7 @@
 
 // Hardware Configuration - DFRobot Beetle ESP32-C6
 #define TLED_ONBOARD_LED_GPIO   15      // Onboard LED (fallback)
-#define TLED_BOOT_BUTTON_GPIO   9       // Boot button
+#define TLED_BOOT_BUTTON_GPIO   CONFIG_MLED_BOOT_BUTTON_GPIO
 
 // Color remapping constants (Matter uses 0-254 range)
 #define MATTER_BRIGHTNESS_MAX   254
@@ -48,8 +48,8 @@
 #define TLED_EFFECT_CHASE       4
 
 // Device identification
-#define TLED_DEVICE_NAME        "TLED"
-#define TLED_VENDOR_NAME        "TLED Project"
+#define TLED_DEVICE_NAME        "MLED"
+#define TLED_VENDOR_NAME        "MLED Project"
 
 // OpenThread configuration for ESP32-C6 native radio
 #if CHIP_DEVICE_CONFIG_ENABLE_THREAD
